@@ -1,3 +1,23 @@
+# Weather App 🌤️
+
+A beautiful weather application built with React.
+
+## 🌐 Live Demo
+[![Live Demo](https://img.shields.io/badge/🚀-Live%20Demo-brightgreen)](https://weather-app-six-beta-76.vercel.app/)
+
+## 📦 Deployment
+[![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black)](https://vercel.com)
+[![GitHub](https://img.shields.io/badge/Hosted%20on-GitHub-blue)](https://github.com/aryanniga/weather-app)
+
+## 🚀 Quick Access
+**Live Website:** https://weather-app-six-beta-76.vercel.app/
+
+## 📋 Features
+- Real-time weather data
+- 5-day forecast
+- Location-based weather
+- Beautiful UI
+- Responsive design
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
