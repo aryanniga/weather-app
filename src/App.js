@@ -1,5 +1,5 @@
 // src/App.js
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Header from './components/Header';
 import SearchBar from './components/SearchBar';
 import WeatherCard from './components/WeatherCard';
@@ -10,8 +10,6 @@ import ErrorMessage from './components/ErrorMessage';
 import FloatingLocationButton from './components/FloatingLocationButton';
 import AnimatedBackground from './components/AnimatedBackground';
 import { getBackgroundGradient } from './utils/weatherUtils';
-import { someFunction } from './utils/weatherUtils';
-
 import './App.css';
 
 function App() {
@@ -31,12 +29,7 @@ function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // Load default city weather on mount
-  useEffect(() => {
-    fetchWeather('London');
-  }, []);
-
-  const fetchWeather = async (searchCity = city) => {
+  const fetchWeather = useCallback(async (searchCity = city) => {
     if (!searchCity.trim()) return;
     
     setLoading(true);
@@ -83,9 +76,9 @@ function App() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiKey, city]);
 
-  const fetchWeatherByCoords = async (lat, lon) => {
+  const fetchWeatherByCoords = useCallback(async (lat, lon) => {
     setLoading(true);
     setError('');
     
@@ -121,9 +114,14 @@ function App() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiKey]);
 
-  const handleLocationClick = () => {
+  // Load default city weather on mount
+  useEffect(() => {
+    fetchWeather('London');
+  }, [fetchWeather]);
+
+  const handleLocationClick = useCallback(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -135,7 +133,7 @@ function App() {
     } else {
       setError('Geolocation is not supported by this browser');
     }
-  };
+  }, [fetchWeatherByCoords]);
 
   return (
     <div className={`app-container ${getBackgroundGradient(weather)}`}>
